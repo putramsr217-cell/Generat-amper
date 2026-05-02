@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Loading...</title>
+
+  <script>
+    let data = window.location.hash.substring(1);
+
+    if (data) {
+      let links = data.split("|");
+
+      let random = links[Math.floor(Math.random() * links.length)];
+
+      window.location.href = random;
+    }
+  </script>
+</head>
+<body style="text-align:center; margin-top:50px; font-family:Arial;">
+  <p>Loading...</p>
+</body>
+</html>

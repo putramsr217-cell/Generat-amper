@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trafee Generator</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+      background: #f5f5f5;
+    }
+    textarea {
+      width: 320px;
+      height: 120px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+    #hasil {
+      margin-top: 20px;
+      word-break: break-all;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Trafee Link Generator</h2>
+
+  <textarea id="links" placeholder="1 link per baris&#10;contoh:&#10;https://google.com&#10;https://youtube.com"></textarea><br>
+
+  <button onclick="generate()">Generate</button>
+  <button onclick="copyLink()">Copy</button>
+
+  <div id="hasil"></div>
+
+  <script>
+    let generated = "";
+
+    function generate() {
+      let raw = document.getElementById("links").value.trim();
+
+      if (!raw) {
+        alert("Masukkan link dulu!");
+        return;
+      }
+
+      let list = raw.split("\n").map(l => l.trim()).filter(l => l);
+
+      let base = window.location.origin + window.location.pathname.replace("index.html","");
+
+      generated = base + "go.html#" + list.join("|");
+
+      document.getElementById("hasil").innerText = generated;
+    }
+
+    function copyLink() {
+      if (!generated) {
+        alert("Generate dulu!");
+        return;
+      }
+
+      navigator.clipboard.writeText(generated);
+      alert("Berhasil di copy!");
+    }
+  </script>
+
+</body>
+</html>
